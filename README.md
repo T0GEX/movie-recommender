@@ -2,7 +2,7 @@ How to compile and run this program:
 
 
 Required Java version:
-
+openjdk version "21.0.8" 2025-07-15
 
 Purpose of each directory:
 - /src: contains all Java source code files
