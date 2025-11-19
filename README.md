@@ -4,14 +4,18 @@ Step 1. Download/Clone the Repository
 Clone the repository or download the project files to your local machine.
 
 Step 2. Navigate to the Project
-Navigate to the directroy where all the Java files are located (Can be done through a terminal/command prompt).
+Navigate to the src folder where all the Java files are located (Can be done through a terminal/command prompt).
 
 Step 3. Compile the Java Program
-To compile the Java code, run the following command in your terminal: javac Filename.java
-Since the project consists of multiple Java files, you can compile all of them at once by using: javac *.java
+To compile the Java code, run the following command in your terminal:
+  javac Filename.java
+
+Since the project consists of multiple Java files, you can compile all of them at once by using:
+  javac *.java
 
 Step 4. Run the Java Program
-After the program is compiled, run it using the following command: java Filename
+After the program is compiled, run it using the following command:
+  java Filename
 
 
 Required Java version:
