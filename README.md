@@ -1,21 +1,21 @@
 How to compile and run this program:
 
-Step 1. Download/Clone the Repository \n
-Clone the repository or download the project files to your local machine. \n
-\n
-Step 2. Navigate to the Project \n
-Navigate to the src folder where all the Java files are located (Can be done through a terminal/command prompt). \n
-\n
-Step 3. Compile the Java Program \n
-To compile the Java code, run the following command in your terminal: \n
-  javac Filename.java
-\n
-Since the project consists of multiple Java files, you can compile all of them at once by using: \n
-  javac *.java \n
-\n
-Step 4. Run the Java Program \n
-After the program is compiled, run it using the following command: \n
-  java Filename \n
+Step 1. Download/Clone the Repository <br>
+Clone the repository or download the project files to your local machine. <br>
+<br>
+Step 2. Navigate to the Project <br>
+Navigate to the src folder where all the Java files are located (Can be done through a terminal/command prompt). <br>
+<br>
+Step 3. Compile the Java Program <br>
+To compile the Java code, run the following command in your terminal: <br>
+  javac Filename.java <br>
+<br>
+Since the project consists of multiple Java files, you can compile all of them at once by using: <br>
+  javac *.java <br>
+  <br>
+Step 4. Run the Java Program <br>
+After the program is compiled, run it using the following command: <br>
+  java Filename <br>
 
 
 Required Java version:
