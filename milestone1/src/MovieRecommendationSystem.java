@@ -1,4 +1,6 @@
+
 public class MovieRecommendationSystem {
+
     private DataStoreFile dataStores;
     private Recommender recommender;
     private MainMenu mainMenu;
@@ -8,6 +10,6 @@ public class MovieRecommendationSystem {
     }
 
     public static void main(String args[]) {
-        
+
     }
 }
