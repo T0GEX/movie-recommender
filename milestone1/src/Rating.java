@@ -3,12 +3,6 @@ public class Rating {
     private int rating;
     String timestamp;
 
-    public Rating(int movieID, int rating, String timestamp) {
-        this.movieID = movieID;
-        this.rating = rating; 
-        this.timestamp = timestamp;
-    }
-
     public int getRating() {
         return rating;
     }
