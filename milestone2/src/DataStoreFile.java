@@ -51,7 +51,34 @@ public class DataStoreFile {
     };
 
     public static ArrayList<Rating> loadRatings(String file) {
-        return new ArrayList<Rating>();
+        String separator = ",";
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file));) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                // split read line by the separator
+                String[] sections = line.split(separator);
+
+                if (sections.length != 3) {
+                    continue; // an error with parsing occured
+                }
+
+                // retrieve information
+                int movieID = Integer.parseInt(sections[0]);
+                int rating = Integer.parseInt(sections[1]);
+                String timestamp = sections[2];
+
+                Rating ratingObject = new Rating(movieID, rating, timestamp);
+
+                userRatings.add(ratingObject);
+            }
+
+        } catch (IOException e) {
+            System.out.println("Could not read provided user ratings file: " + e.getMessage());
+        }
+
+        return userRatings;
     };
 
     public static void saveRatings(String file, Rating rating) {
