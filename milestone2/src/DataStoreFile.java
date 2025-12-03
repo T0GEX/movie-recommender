@@ -1,3 +1,6 @@
+import java.io.BufferedReader;
+import java.io.FileReader;
+import java.io.IOException;
 import java.util.ArrayList;
 
 public class DataStoreFile {
@@ -7,11 +10,75 @@ public class DataStoreFile {
     private static ArrayList<Rating> userRatings;
 
     public static ArrayList<Movie> loadMovies(String file) {
-        return new ArrayList<Movie>();
+        String separator = ",";
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file));) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                // split read line by the separator
+                String[] sections = line.split(separator);
+
+                if (sections.length != 7) {
+                    continue; // an error with parsing occured
+                }
+
+                // retrieve information
+                int movieID = Integer.parseInt(sections[0]);
+                String title = sections[1];
+                String director = sections[2];
+                int year = Integer.parseInt(sections[3]);
+
+                String[] genres = sections[4].split(";");
+                ArrayList<String> listOfGenres = new ArrayList<String>();
+                for (String genre : genres) {
+                    listOfGenres.add(genre);
+                }
+
+                double avgRating = Double.parseDouble(sections[5]);
+                int numRatings = Integer.parseInt(sections[6]);
+
+                Movie movie = new Movie(movieID, title, director, year, listOfGenres, avgRating, numRatings);
+
+                movies.add(movie);
+            }
+
+        } catch (IOException e) {
+            System.out.println("Could not read provided movies file: " + e.getMessage());
+        }
+
+        return movies;
     };
 
     public static ArrayList<Rating> loadRatings(String file) {
-        return new ArrayList<Rating>();
+        String separator = ",";
+
+        try (BufferedReader reader = new BufferedReader(new FileReader(file));) {
+            String line;
+
+            while ((line = reader.readLine()) != null) {
+                // split read line by the separator
+                String[] sections = line.split(separator);
+
+                if (sections.length != 3) {
+                    continue; // an error with parsing occured
+                }
+
+                // retrieve information
+                int movieID = Integer.parseInt(sections[0]);
+                int rating = Integer.parseInt(sections[1]);
+                String timestamp = sections[2];
+
+                Rating ratingObject = new Rating(movieID, rating, timestamp);
+
+                userRatings.add(ratingObject);
+            }
+
+        } catch (IOException e) {
+            System.out.println("Could not read provided user ratings file: " + e.getMessage());
+        }
+
+        return userRatings;
     };
 
     public static void saveRatings(String file, Rating rating) {
