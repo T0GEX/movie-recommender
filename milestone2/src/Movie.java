@@ -9,6 +9,16 @@ public class Movie {
     private double avgRating;
     private int numRatings;
 
+    public Movie(int movieID, String title, String director, int year, ArrayList<String> genres, double avgRating, int numRatings) {
+        this.movieID = movieID;
+        this.title = title;
+        this.director = director;
+        this.year = year;
+        this.genres = genres;
+        this.avgRating = avgRating;
+        this.numRatings = numRatings;
+    }
+
     public int getNumRatings() {
         return numRatings;
     }
