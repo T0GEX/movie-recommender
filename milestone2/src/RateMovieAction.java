@@ -4,7 +4,7 @@ import java.util.Calendar;
 
 public class RateMovieAction extends AbstractMenuAction implements MenuAction {
     public RateMovieAction() {
-        
+        this.operationDescription = "Prompts the user to enter a movie name and provide a rating. Saves the rating in the user ratings file.";
     }
     
     @Override
@@ -88,6 +88,6 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
 
     @Override
     public void displayDescription() {
-       System.out.println("Prompts the user to enter a movie name and provide a rating. Saves the rating in the user ratings file.");
+       System.out.println(this.operationDescription);
     }
 }
