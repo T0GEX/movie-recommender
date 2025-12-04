@@ -2,7 +2,7 @@ import java.util.ArrayList;
 
 public class ViewRatingsAction extends AbstractMenuAction implements MenuAction {
     public ViewRatingsAction() {
-        
+        this.operationDescription = "Lists the user's rating history provided by the user ratings file.";
     }
     
     @Override
@@ -26,6 +26,6 @@ public class ViewRatingsAction extends AbstractMenuAction implements MenuAction 
 
     @Override
     public void displayDescription() {
-        System.out.println("Lists the user's rating history provided by the user ratings file.");
+        System.out.println(this.operationDescription);
     }
 }

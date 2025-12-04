@@ -9,7 +9,7 @@ import java.io.IOException;
 
 public class EditRatingAction extends AbstractMenuAction implements MenuAction {
     public EditRatingAction() {
-        
+        this.operationDescription = "Prompts the user to enter the name of the movie for the rating they want to edit, and asks for the new rating.\nThe rating of the movie will be changed in the user ratings file.";   
     }
     
     @Override
@@ -155,7 +155,6 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
 
     @Override
     public void displayDescription() {
-        System.out.println("Prompts the user to enter the name of the movie for the rating they want to edit, and asks for the new rating.");
-        System.out.println("The rating of the movie will be changed in the user ratings file.");
+        System.out.println(this.operationDescription);
     }
 }

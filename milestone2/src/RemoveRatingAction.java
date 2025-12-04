@@ -8,7 +8,7 @@ import java.io.IOException;
 
 public class RemoveRatingAction extends AbstractMenuAction implements MenuAction {
     public RemoveRatingAction() {
-        
+        this.operationDescription = "Prompts the user to enter the name of the movie for the rating they want to remove.\nThe rating of the movie (and other associated information) will be removed from the user ratings file.";
     }
     
     @Override
@@ -113,7 +113,6 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
 
     @Override
     public void displayDescription() {
-        System.out.println("Prompts the user to enter the name of the movie for the rating they want to remove.");
-        System.out.println("The rating of the movie (and other associated information) will be removed from the user ratings file.");
+        System.out.println(this.operationDescription);
     }
 }
