@@ -83,7 +83,18 @@ public class DataStoreFile {
     };
 
     public static void saveRatings(String file, Rating rating) {
-        return;
+        String line = rating.getMovieID() + "," + rating.getRating() + "," + rating.getTimestamp();
+
+        try {
+            // append flag set to true
+            FileWriter writer = new FileWriter(file, true);
+            writer.write(line + System.lineSeparator());
+            writer.close();
+            System.out.println("Successfully rated movie!");
+        } catch (IOException e) {
+            System.err.println("Could not append rating to file: " + e.getMessage());
+        }
+
     };
 
     public static ArrayList<Movie> getMovies() {
