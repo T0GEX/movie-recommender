@@ -19,22 +19,34 @@ public class MainMenu {
         operations.put('d', recommend);
         operations.put('e', viewRatings);
         operations.put('f', help);
-        //TODO -- exit action?
     }
 
-    public void executeOperation(String decision) {
-        if (decision.length() == 1 && Character.isLetter(decision.charAt(0)) && decision.charAt(0) < 'h') {
-            operations.get(decision.charAt(0)).execute();
+    public void executeOperation(String decision) { 
+        try {
+            if (decision.length() != 1) {
+                throw new Exception("Invalid input: Input must be a single character.");
+            }
+
+            Character charInput = decision.charAt(0);
+
+            if (!Character.isLetter(charInput)) {
+                throw new Exception("Invalid input: Input must be a letter.");
+            }
+            else if (charInput > 'g') {
+                throw new Exception("Invalid input: Input must be a letter from a to g (inclusive).");
+            }
+
+            if (charInput == 'g') {
+                System.out.println("Exiting program.");
+                System.exit(0);
+            }
+            
+            String successMsg = operations.get(charInput).execute();
+            System.out.println(successMsg);
         }
-        else {
-            System.out.println("placeholder error"); //TODO -- error: Invalid Input
+        catch (Exception e) {
+            System.out.println(e);
         }
-
-        //probably replace with try catch
-    }
-
-    public void addOperation(Character c, MenuAction ma) {
-
     }
 
     public void displayOperations() {
