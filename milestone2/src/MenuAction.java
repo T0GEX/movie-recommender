@@ -1,4 +1,4 @@
 public interface MenuAction {
     public String execute();
-    public String displayDescription();
+    public void displayDescription();
 }

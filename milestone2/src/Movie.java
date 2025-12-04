@@ -19,6 +19,10 @@ public class Movie {
         this.numRatings = numRatings;
     }
 
+    public Movie() {
+        
+    }
+
     public int getNumRatings() {
         return numRatings;
     }

@@ -9,7 +9,7 @@ public class HelpAction extends AbstractMenuAction implements MenuAction{
     }
 
     @Override
-    public String displayDescription() {
-        return "";
+    public void displayDescription() {
+        
     }
 }
