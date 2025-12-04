@@ -24,24 +24,28 @@ public class DataStoreFile {
                     continue; // an error with parsing occured
                 }
 
-                // retrieve information
-                int movieID = Integer.parseInt(sections[0]);
-                String title = sections[1];
-                String director = sections[2];
-                int year = Integer.parseInt(sections[3]);
+                try {
+                    // retrieve information
+                    int movieID = Integer.parseInt(sections[0]);
+                    String title = sections[1];
+                    String director = sections[2];
+                    int year = Integer.parseInt(sections[3]);
 
-                String[] genres = sections[4].split(";");
-                ArrayList<String> listOfGenres = new ArrayList<String>();
-                for (String genre : genres) {
-                    listOfGenres.add(genre);
+                    String[] genres = sections[4].split(";");
+                    ArrayList<String> listOfGenres = new ArrayList<String>();
+                    for (String genre : genres) {
+                        listOfGenres.add(genre);
+                    }
+
+                    double avgRating = Double.parseDouble(sections[5]);
+                    int numRatings = Integer.parseInt(sections[6]);
+
+                    Movie movie = new Movie(movieID, title, director, year, listOfGenres, avgRating, numRatings);
+
+                    movies.add(movie);
+                } catch(NumberFormatException e) {
+                    continue; // invalid line
                 }
-
-                double avgRating = Double.parseDouble(sections[5]);
-                int numRatings = Integer.parseInt(sections[6]);
-
-                Movie movie = new Movie(movieID, title, director, year, listOfGenres, avgRating, numRatings);
-
-                movies.add(movie);
             }
 
         } catch (IOException e) {
@@ -65,14 +69,19 @@ public class DataStoreFile {
                     continue; // an error with parsing occured
                 }
 
-                // retrieve information
-                int movieID = Integer.parseInt(sections[0]);
-                int rating = Integer.parseInt(sections[1]);
-                String timestamp = sections[2];
+                try {
+                    // retrieve information
+                    int movieID = Integer.parseInt(sections[0]);
+                    int rating = Integer.parseInt(sections[1]);
+                    String timestamp = sections[2];
 
-                Rating ratingObject = new Rating(movieID, rating, timestamp);
+                    Rating ratingObject = new Rating(movieID, rating, timestamp);
 
-                userRatings.add(ratingObject);
+                    userRatings.add(ratingObject);
+                } catch(NumberFormatException e) {
+                    continue; // invalid line
+                }
+                
             }
 
         } catch (IOException e) {
