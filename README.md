@@ -25,10 +25,16 @@ openjdk version "21.0.8" 2025-07-15
 ---
 
 Purpose of each directory:
-- /src: contains all Java source code files
-- /docs: contains our documents (Software Requirements Specification, Software Design Document, and testing documents)
-- /data: contains movies.txt and my_ratings.txt
+- /milestone1: contains directories related to milestone1
+- /milestone1/src: contains all Java source code files
+- /milestone1/docs: contains our documents (Software Requirements Specification, Software Design Document)
+- /milestone1/data: contains movies.txt and my_ratings.txt
+- /milestone2: contains directories related to milestone2
+- /milestone2/src: contains all Java source code files
+- /milestone2/docs: contains our documents (Product backlog, Sprint backlog, and bug documentation)
+- /milestone2/data: contains movies.txt and my_ratings.txt
+- /milestone2/testing: contains test code files and our testing log document
 
 How the data files should be structured:
 - movies.txt: each line contains the data of one movie. The data has the following order: movie_id,title,director,year,genres,avg_rating,num_ratings
-- my_ratings.txt: each line contains the data of one rated movie. The data has the following order: movie_id,rating,timestamp
+- my_ratings.txt: each line contains the data of one user rated movie. The data has the following order: movie_id,rating,timestamp
