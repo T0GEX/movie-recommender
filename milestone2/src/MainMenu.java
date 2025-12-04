@@ -37,7 +37,7 @@ public class MainMenu {
                 throw new Exception("Invalid input: Input must be a letter from a to g (inclusive).");
             }
 
-            if (charInput == 'g') {
+            if (charInput.equals('g')) {
                 System.out.println("Exiting program.");
                 System.exit(0);
             }

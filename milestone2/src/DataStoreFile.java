@@ -44,7 +44,7 @@ public class DataStoreFile {
             }
 
         } catch (IOException e) {
-            System.out.println("Could not read provided movies file: " + e.getMessage());
+            System.out.println("Error: Could not read provided movies file: " + e.getMessage());
         }
 
         return movies;
@@ -75,7 +75,7 @@ public class DataStoreFile {
             }
 
         } catch (IOException e) {
-            System.out.println("Could not read provided user ratings file: " + e.getMessage());
+            System.out.println("Error: Could not read provided user ratings file: " + e.getMessage());
         }
 
         return userRatings;
