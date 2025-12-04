@@ -26,6 +26,6 @@ public class ViewRatingsAction extends AbstractMenuAction implements MenuAction 
 
     @Override
     public void displayDescription() {
-        System.out.println("Lists the user's rating history in my_ratings.txt.");
+        System.out.println("Lists the user's rating history provided by the user ratings file.");
     }
 }

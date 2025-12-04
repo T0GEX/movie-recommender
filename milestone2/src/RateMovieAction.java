@@ -16,6 +16,7 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         Movie chosenMovie = new Movie();
         String movieNameInput;
         int ratingInput;
+        String file = "milestone2/data/my_ratings.txt";
 
         //find the movie that the user wants to rate
         System.out.println("Please enter the name of the movie you would like to rate (spacing and upper/lower case do not matter):");
@@ -24,16 +25,17 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         for (Movie m : movies) {
             String mName = m.getMovieTitle().replaceAll(" ", "").toLowerCase(); 
 
-            if (mName == movieNameInput) {
+            if (mName.equals(movieNameInput)) {
                 foundMovie = true;
                 chosenMovie = m;
                 break;
             }
         }
 
+        //movie not in movies.txt file -> stop operation
         if (!foundMovie) {
             scanner.close();
-            return "Failure: Could not find movie.";
+            return "Failure: Could not find movie in provided movies file.";
         }     
 
         //if user has already rated this movie
@@ -51,7 +53,7 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         }
         catch (Exception e) {
             scanner.close();
-            System.out.println("Invalid input: Input must be an integer.");
+            System.out.println("Invalid input: Input must be an integer." + e.getMessage());
             return "Failure: Invalid input.";
         }
 
@@ -78,7 +80,7 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         
         //save rating
         Rating newRating = new Rating(chosenMovie.getMovieID(), ratingInput, timestamp);
-        DataStoreFile.saveRatings("milestone2/data/my_ratings.txt", newRating);
+        DataStoreFile.saveRatings(file, newRating);
 
         scanner.close();
         return "Success.";
@@ -86,6 +88,6 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
 
     @Override
     public void displayDescription() {
-       System.out.println("Prompts the user to enter a movie name and provide a rating. Saves the rating in my_ratings.txt.");
+       System.out.println("Prompts the user to enter a movie name and provide a rating. Saves the rating in the user ratings file.");
     }
 }
