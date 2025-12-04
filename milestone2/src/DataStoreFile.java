@@ -98,18 +98,28 @@ public class DataStoreFile {
     };
 
     public static ArrayList<Movie> getMovies() {
-        return new ArrayList<Movie>();
+        return movies;
     };
 
     public static ArrayList<Rating> getUserRatings() {
-        return new ArrayList<Rating>();
+        return userRatings;
     };
 
     public static void displayUserRatings() {
-        return;
+        for (int i = 0; i < userRatings.size(); i++) {
+            System.out.println("Movie ID: " + userRatings.get(i).getMovieID() + " | User Rating: " + userRatings.get(i).getRating() + " | Timestamp: " + userRatings.get(i).getTimestamp());
+        }
     };
 
     public static void displayListOfMovies() {
-        return;
+        for (int i = 0; i < movies.size(); i++) {
+            Movie movie = movies.get(i);
+            System.out.println("Movie ID: " + movie.getMovieID() + " | Movie Title: " + movie.getMovieTitle());
+            System.out.print("Genres: ");
+            for (String genre : movie.getGenres()) {
+                System.out.print(genre + "; ");
+            }
+            System.out.println("Movie Rating: " + movie.getAvgRating() + " | Number of Ratings: " + movie.getNumRatings());
+        }
     };
 }
