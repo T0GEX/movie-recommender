@@ -9,7 +9,7 @@ public class RecommendAction extends AbstractMenuAction implements MenuAction {
     }
 
     @Override
-    public String displayDescription() {
-        return "";
+    public void displayDescription() {
+        
     }
 }

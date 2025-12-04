@@ -13,6 +13,7 @@ public class MainMenu {
         ViewRatingsAction viewRatings = new ViewRatingsAction();
         HelpAction help = new HelpAction();
 
+        //HashMap
         operations.put('a', rateMovie);
         operations.put('b', removeRating);
         operations.put('c', editRating);
@@ -41,8 +42,8 @@ public class MainMenu {
                 System.exit(0);
             }
             
-            String successMsg = operations.get(charInput).execute();
-            System.out.println(successMsg);
+            String msg = operations.get(charInput).execute();
+            System.out.println(msg);
         }
         catch (Exception e) {
             System.out.println(e);
