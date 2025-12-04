@@ -2,6 +2,7 @@ import java.io.BufferedReader;
 import java.io.FileReader;
 import java.io.IOException;
 import java.util.ArrayList;
+import java.io.FileWriter;
 
 public class DataStoreFile {
     private String moviesFile = "movies.txt";
@@ -82,22 +83,43 @@ public class DataStoreFile {
     };
 
     public static void saveRatings(String file, Rating rating) {
-        return;
+        String line = rating.getMovieID() + "," + rating.getRating() + "," + rating.getTimestamp();
+
+        try {
+            // append flag set to true
+            FileWriter writer = new FileWriter(file, true);
+            writer.write(line + System.lineSeparator());
+            writer.close();
+            System.out.println("Successfully rated movie!");
+        } catch (IOException e) {
+            System.err.println("Could not append rating to file: " + e.getMessage());
+        }
+
     };
 
     public static ArrayList<Movie> getMovies() {
-        return new ArrayList<Movie>();
+        return movies;
     };
 
     public static ArrayList<Rating> getUserRatings() {
-        return new ArrayList<Rating>();
+        return userRatings;
     };
 
     public static void displayUserRatings() {
-        return;
+        for (int i = 0; i < userRatings.size(); i++) {
+            System.out.println("Movie ID: " + userRatings.get(i).getMovieID() + " | User Rating: " + userRatings.get(i).getRating() + " | Timestamp: " + userRatings.get(i).getTimestamp());
+        }
     };
 
     public static void displayListOfMovies() {
-        return;
+        for (int i = 0; i < movies.size(); i++) {
+            Movie movie = movies.get(i);
+            System.out.println("Movie ID: " + movie.getMovieID() + " | Movie Title: " + movie.getMovieTitle());
+            System.out.print("Genres: ");
+            for (String genre : movie.getGenres()) {
+                System.out.print(genre + "; ");
+            }
+            System.out.println("Movie Rating: " + movie.getAvgRating() + " | Number of Ratings: " + movie.getNumRatings());
+        }
     };
 }
