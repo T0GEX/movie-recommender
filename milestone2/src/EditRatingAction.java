@@ -40,7 +40,6 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
 
         //movie not in movies.txt file -> stop operation
         if (!foundMovie) {
-            scanner.close();
             return "Failure: Could not find movie in provided movies file.";
         }     
 
@@ -55,7 +54,6 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
         
         //movie exists, but user has not rated it -> stop operation
         if (!foundRating) {
-            scanner.close();
             return "Failure: Could not find rating in provided user ratings file.";
         }
         
@@ -66,18 +64,14 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
             ratingInput = scanner.nextInt();
         }
         catch (Exception e) {
-            scanner.close();
             System.out.println("Invalid input: Input must be an integer." + e.getMessage());
             return "Failure: Invalid input.";
         }
 
         if (ratingInput < 1 || ratingInput > 5) {
-            scanner.close();
             System.out.println("Invalid input: Input must be between 1 and 5 (inclusive).");
             return "Failure: Invalid input.";
         }
-
-        scanner.close();
 
 
         //edit rating and timestamp

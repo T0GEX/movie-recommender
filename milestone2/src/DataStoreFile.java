@@ -7,8 +7,8 @@ import java.io.FileWriter;
 public class DataStoreFile {
     private String moviesFile = "movies.txt";
     private String ratingsFile = "my_ratings.txt";
-    private static ArrayList<Movie> movies;
-    private static ArrayList<Rating> userRatings;
+    private static ArrayList<Movie> movies = new ArrayList<Movie>();
+    private static ArrayList<Rating> userRatings = new ArrayList<Rating>();
 
     public static ArrayList<Movie> loadMovies(String file) {
         String separator = ",";
