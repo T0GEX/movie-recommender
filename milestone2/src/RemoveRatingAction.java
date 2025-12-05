@@ -16,7 +16,6 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
         Scanner scanner = new Scanner(System.in);
         ArrayList<Movie> movies = DataStoreFile.getMovies();
         ArrayList<Rating> userRatings = DataStoreFile.getUserRatings();
-        ArrayList<String> lines = new ArrayList<String>();
         boolean foundMovie = false;
         boolean foundRating = false;
         Movie chosenMovie = new Movie();
@@ -60,46 +59,29 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
 
         scanner.close();
 
-        //read my_ratings.txt file
-        try (BufferedReader br = new BufferedReader(new FileReader(file));) {
-            String line;
-
-            //read all lines
-            while ((line = br.readLine()) != null) {
-                String[] fields = line.split(",");
-
-                if (!fields[0].matches("[0-9]+")) {
-                    throw new Exception("Error: Corrupted data in provided user ratings file.");
-                }
-                else if (fields.length != 3) {
-                    throw new Exception("Error: Missing data in provided user ratings file.");
-                }
-
-                int movieID = Integer.parseInt(fields[0]);
-
-                //don't read the line with the chosen movie
-                if (movieID != chosenMovie.getMovieID()) {
-                    lines.add(line);
-                }
+        
+        //find index of chosen movie in userRatings and remove it from the ArrayList
+        for (int i = 0; i < userRatings.size(); i++) {
+            int movieID = userRatings.get(i).getMovieID();
+            
+            if (movieID == chosenMovie.getMovieID()) {
+                userRatings.remove(i);
+                break;
             }
-
-            br.close();
-        }
-        catch (IOException e) {
-            System.out.println("Error: Could not read provided user ratings file: " + e.getMessage());
-            return "Failure: I/O error.";
-        }
-        catch (Exception e) {
-            System.out.println(e);
-            return "Failure.";
         }
         
 
         //write to my_ratings.txt file 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
-            for (String l : lines) {
-                bw.write(l);
+            for (Rating r : userRatings) {
+                int movieID = r.getMovieID();
+                int rating = r.getRating();
+                String timestamp = r.getTimestamp();
+                
+                bw.write(movieID + "," + rating + "," + timestamp);
             }
+
+            bw.write("");
 
             bw.close();
         }

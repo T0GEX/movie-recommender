@@ -17,7 +17,6 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
         Scanner scanner = new Scanner(System.in);
         ArrayList<Movie> movies = DataStoreFile.getMovies();
         ArrayList<Rating> userRatings = DataStoreFile.getUserRatings();
-        ArrayList<String> lines = new ArrayList<String>();
         boolean foundMovie = false;
         boolean foundRating = false;
         Movie chosenMovie = new Movie();
@@ -80,67 +79,41 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
 
         scanner.close();
 
-        //read my_ratings.txt file
-        try (BufferedReader br = new BufferedReader(new FileReader(file));) {
-            String line;
 
-            //read all lines
-            while ((line = br.readLine()) != null) {
-                lines.add(line);
+        //edit rating and timestamp
+        for (int i = 0; i < userRatings.size(); i++) {
+            int movieID = userRatings.get(i).getMovieID();
+            
+            if (movieID == chosenMovie.getMovieID()) {
+                Calendar calendar = Calendar.getInstance();
+                String year = String.valueOf(calendar.get(Calendar.YEAR));
+                String month = String.valueOf(calendar.get(Calendar.MONTH + 1));
+                String day = String.valueOf(calendar.get(Calendar.DATE));
+
+                if (Integer.parseInt(month) < 10) {
+                    month = "0" + month;
+                }
+                if (Integer.parseInt(day) < 10) {
+                    day = "0" + day;
+                }
+                
+                String timestamp = year + "-" + month + "-" + day;
+                
+                userRatings.get(i).updateRating(ratingInput);
+                userRatings.get(i).updateTimestamp(timestamp);;
+                break;
             }
-
-            //find line with user's chosen movie and edit it
-            for (int i = 0; i < lines.size(); i++) {
-                String[] fields = lines.get(i).split(",");
-
-                if (!fields[0].matches("[0-9]+")) {
-                    throw new Exception("Error: Corrupted data in provided user ratings file.");
-                }
-                else if (fields.length != 3) {
-                    throw new Exception("Error: Missing data in provided user ratings file.");
-                }
-
-                int movieID = Integer.parseInt(fields[0]);
-                if (movieID == chosenMovie.getMovieID()) {
-                    Calendar calendar = Calendar.getInstance();
-                    String year = String.valueOf(calendar.get(Calendar.YEAR));
-                    String month = String.valueOf(calendar.get(Calendar.MONTH + 1));
-                    String day = String.valueOf(calendar.get(Calendar.DATE));
-
-                    if (Integer.parseInt(month) < 10) {
-                        month = "0" + month;
-                    }
-                    if (Integer.parseInt(day) < 10) {
-                        day = "0" + day;
-                    }
-                    
-                    String timestamp = year + "-" + month + "-" + day;
-                    
-                    fields[1] = String.valueOf(ratingInput);
-                    fields[2] = timestamp;
-                    String newLine = fields[0] + "," + fields[1] + "," + fields[2];
-
-                    lines.set(i, newLine);
-                    break;
-                }
-            }
-
-            br.close();
-        }
-        catch (IOException e) {
-            System.out.println("Error: Could not read provided user ratings file: " + e.getMessage());
-            return "Failure: I/O error.";
-        }
-        catch (Exception e) {
-            System.out.println(e);
-            return "Failure.";
         }
         
-
+        
         //write to my_ratings.txt file 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
-            for (String l : lines) {
-                bw.write(l);
+            for (Rating r : userRatings) {
+                int movieID = r.getMovieID();
+                int rating = r.getRating();
+                String timestamp = r.getTimestamp();
+                
+                bw.write(movieID + "," + rating + "," + timestamp);
             }
 
             bw.close();
