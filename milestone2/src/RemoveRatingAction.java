@@ -38,7 +38,6 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
 
         //movie not in movies.txt file -> stop operation
         if (!foundMovie) {
-            scanner.close();
             return "Failure: Could not find movie in provided movies file.";
         }     
 
@@ -53,11 +52,8 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
         
         //movie exists, but user has not rated it -> stop operation
         if (!foundRating) {
-            scanner.close();
             return "Failure: Could not find rating in provided user ratings file.";
         }
-
-        scanner.close();
 
         
         //find index of chosen movie in userRatings and remove it from the ArrayList

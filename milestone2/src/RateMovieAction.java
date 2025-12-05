@@ -34,14 +34,12 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
 
         //movie not in movies.txt file -> stop operation
         if (!foundMovie) {
-            scanner.close();
             return "Failure: Could not find movie in provided movies file.";
         }     
 
         //if user has already rated this movie
         for (Rating r : userRatings) {
             if (r.getMovieID() == chosenMovie.getMovieID()) {
-                scanner.close();
                 return "Failure: Movie has already been rated by user.";
             }
         }
@@ -52,13 +50,11 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
             ratingInput = scanner.nextInt();
         }
         catch (Exception e) {
-            scanner.close();
             System.out.println("Invalid input: Input must be an integer." + e.getMessage());
             return "Failure: Invalid input.";
         }
 
         if (ratingInput < 1 || ratingInput > 5) {
-            scanner.close();
             System.out.println("Invalid input: Input must be between 1 and 5 (inclusive).");
             return "Failure: Invalid input.";
         }
@@ -82,7 +78,6 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         Rating newRating = new Rating(chosenMovie.getMovieID(), ratingInput, timestamp);
         DataStoreFile.saveRatings(file, newRating);
 
-        scanner.close();
         return "Success.";
     }
 
