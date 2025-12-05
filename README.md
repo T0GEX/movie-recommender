@@ -36,5 +36,5 @@ Purpose of each directory:
 - /milestone2/testing: contains test code files and our testing log document
 
 How the data files should be structured:
-- movies.txt: each line contains the data of one movie. The data has the following order: movie_id,title,director,year,genres,avg_rating,num_ratings
-- my_ratings.txt: each line contains the data of one user rated movie. The data has the following order: movie_id,rating,timestamp
+- movies.txt: each line contains the data of one movie (except the first line). The data has the following order: movie_id,title,director,year,genres,avg_rating,num_ratings. This is also shown in the first line of the file.
+- my_ratings.txt: each line contains the data of one user rated movie (except the first line). The data has the following order: movie_id,rating,timestamp. This is also shown in the first line of the file.
