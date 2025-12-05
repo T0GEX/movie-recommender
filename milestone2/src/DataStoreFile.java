@@ -100,6 +100,7 @@ public class DataStoreFile {
             writer.write(line + System.lineSeparator());
             writer.close();
             System.out.println("Successfully rated movie!");
+            userRatings.add(rating);
         } catch (IOException e) {
             System.err.println("Could not append rating to file: " + e.getMessage());
         }
