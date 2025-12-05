@@ -1,8 +1,6 @@
 import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Calendar;
-import java.io.BufferedReader;
-import java.io.FileReader;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
@@ -81,7 +79,7 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
             if (movieID == chosenMovie.getMovieID()) {
                 Calendar calendar = Calendar.getInstance();
                 String year = String.valueOf(calendar.get(Calendar.YEAR));
-                String month = String.valueOf(calendar.get(Calendar.MONTH + 1));
+                String month = String.valueOf(calendar.get(Calendar.MONTH) + 1);
                 String day = String.valueOf(calendar.get(Calendar.DATE));
 
                 if (Integer.parseInt(month) < 10) {
