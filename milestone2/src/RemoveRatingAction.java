@@ -73,6 +73,8 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
 
         //write to my_ratings.txt file 
         try (BufferedWriter bw = new BufferedWriter(new FileWriter(file))) {
+            bw.write("movie_id,rating,timestamp"); //preserving the format line in the file
+            
             for (Rating r : userRatings) {
                 int movieID = r.getMovieID();
                 int rating = r.getRating();
@@ -81,7 +83,7 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
                 bw.write(movieID + "," + rating + "," + timestamp);
             }
 
-            bw.write("");
+            bw.write(""); 
 
             bw.close();
         }
