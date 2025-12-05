@@ -62,7 +62,7 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         //get date/timestamp
         Calendar calendar = Calendar.getInstance();
         String year = String.valueOf(calendar.get(Calendar.YEAR));
-        String month = String.valueOf(calendar.get(Calendar.MONTH + 1));
+        String month = String.valueOf(calendar.get(Calendar.MONTH) + 1);
         String day = String.valueOf(calendar.get(Calendar.DATE));
 
         if (Integer.parseInt(month) < 10) {
