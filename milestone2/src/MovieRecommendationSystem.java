@@ -16,8 +16,8 @@ public class MovieRecommendationSystem {
             this.scanner = new Scanner(System.in);
 
             // Load data files
-            DataStoreFile.loadMovies("movies.txt");
-            DataStoreFile.loadRatings("my_ratings.txt");
+            DataStoreFile.loadMovies("milestone2/data/movies.txt");
+            DataStoreFile.loadRatings("milestone2/data/my_ratings.txt");
         } catch (Exception e) {
             System.out.println("Error during system initialization: " + e.getMessage());
             e.printStackTrace();
