@@ -4,7 +4,7 @@ Step 1. Download/Clone the Repository <br>
 Clone the repository or download the project files to your local machine. <br>
 <br>
 Step 2. Navigate to the Project <br>
-Navigate to milestone2/src where all the Java files are located (Can be done through a terminal/command prompt). <br>
+Navigate to the folder where all the Java source code files are located using "cd milestone2/src" (Can be done through the terminal). <br>
 <br>
 Step 3. Compile the Java Program <br>
 To compile the code, run the following command in your terminal: <br>
