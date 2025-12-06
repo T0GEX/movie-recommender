@@ -1,6 +1,6 @@
-import java.util.Scanner;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.Scanner;
 
 public class RateMovieAction extends AbstractMenuAction implements MenuAction {
     public RateMovieAction() {
@@ -16,7 +16,7 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
         Movie chosenMovie = new Movie();
         String movieNameInput;
         int ratingInput;
-        String file = "milestone2/data/my_ratings.txt";
+        String file = "../data/my_ratings.txt";
 
         //find the movie that the user wants to rate
         System.out.println("Please enter the name of the movie you would like to rate (spacing and upper/lower case do not matter):");

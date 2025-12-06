@@ -6,17 +6,17 @@ public class Recommender {
     public ArrayList<Movie> recommend(ArrayList<Movie> movies, ArrayList<Rating> ratings) {
 
         ArrayList<Movie> recommendations = new ArrayList<>();
-        HashMap<String, Integer> genreWeights = new HashMap<>();
+        HashMap<String, Double> genreWeights = new HashMap<>();
         
         // Build genre weights HashMap
         for (Rating r : ratings) {
             if (r.getRating() >= 4) {
-                int weight = (r.getRating() == 5) ? 2 : 1;
+                double weight = (r.getRating() / 5.0) * 2;
 
                 for (Movie m : movies) {
                     if (m.getMovieID() == r.getMovieID()) {
                         for (String genre : m.getGenres()) {
-                            genreWeights.put(genre, genreWeights.getOrDefault(genre, 0) + weight);
+                            genreWeights.put(genre, genreWeights.getOrDefault(genre, 0.0) + weight);
                         }
                         break;
                     }
@@ -49,12 +49,12 @@ public class Recommender {
             // Calculate each movie's genre score
             double genreSum = 0;
             for (String genre : m.getGenres()) {
-                genreSum += genreWeights.getOrDefault(genre, 0);
+                genreSum += genreWeights.getOrDefault(genre, 0.0);
             }
             double avgGenreWeight = genreSum / m.getGenres().size();
 
             // Calculate final score
-            double score = (avgGenreWeight * 5) + (m.getAvgRating() * 2) + (m.getNumRatings() * 0.5);
+            double score = (avgGenreWeight * 5) + (m.getAvgRating() * 2) + (m.getNumRatings() * 0.005);
             scores.put(m, score);
         }
 

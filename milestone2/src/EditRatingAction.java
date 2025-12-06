@@ -1,9 +1,9 @@
-import java.util.Scanner;
-import java.util.ArrayList;
-import java.util.Calendar;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Calendar;
+import java.util.Scanner;
 
 public class EditRatingAction extends AbstractMenuAction implements MenuAction {
     public EditRatingAction() {
@@ -20,7 +20,7 @@ public class EditRatingAction extends AbstractMenuAction implements MenuAction {
         Movie chosenMovie = new Movie();
         String movieNameInput;
         int ratingInput;
-        String file = "milestone2/data/my_ratings.txt";
+        String file = "../data/my_ratings.txt";
 
         //find the movie whose rating the user wants to edit
         System.out.println("Please enter the name of the movie whose rating you would like to edit (spacing and upper/lower case do not matter):");

@@ -1,8 +1,8 @@
-import java.util.Scanner;
-import java.util.ArrayList;
 import java.io.BufferedWriter;
 import java.io.FileWriter;
 import java.io.IOException;
+import java.util.ArrayList;
+import java.util.Scanner;
 
 public class RemoveRatingAction extends AbstractMenuAction implements MenuAction {
     public RemoveRatingAction() {
@@ -18,7 +18,7 @@ public class RemoveRatingAction extends AbstractMenuAction implements MenuAction
         boolean foundRating = false;
         Movie chosenMovie = new Movie();
         String movieNameInput;
-        String file = "milestone2/data/my_ratings.txt";
+        String file = "../data/my_ratings.txt";
 
         //find the movie whose rating the user wants to remove
         System.out.println("Please enter the name of the movie whose rating you would like to remove (spacing and upper/lower case do not matter):");
