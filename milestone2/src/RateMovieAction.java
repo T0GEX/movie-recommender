@@ -50,7 +50,7 @@ public class RateMovieAction extends AbstractMenuAction implements MenuAction {
             ratingInput = scanner.nextInt();
         }
         catch (Exception e) {
-            System.out.println("Invalid input: Input must be an integer." + e.getMessage());
+            System.out.println("Invalid input: Input must be an integer. " + "(Error message: " + e.getMessage() + ")");
             return "Failure: Invalid input.";
         }
 
